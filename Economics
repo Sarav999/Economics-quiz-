@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factor Endowment Theory (H-O) Quiz</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 16px; background: #0f172a; color: #f8fafc;
+      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+    }
+    .card {
+      background: #1e293b; width: 100%; max-width: 680px; border-radius: 14px;
+      padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid #334155;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #334155;
+      font-size: 0.95rem; font-weight: 600;
+    }
+    .timer { color: #facc15; }
+    .score { color: #38bdf8; }
+    h1, h2 { margin-top: 0; font-size: 1.3rem; line-height: 1.4; }
+    .rules { color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px; }
+    .alert {
+      background: #7f1d1d; color: #fecaca; padding: 10px 12px; border-radius: 8px;
+      font-size: 0.9rem; margin-bottom: 14px; display: none;
+    }
+    .options { display: grid; gap: 10px; margin: 18px 0; }
+    button.opt {
+      text-align: left; padding: 12px 14px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: #f1f5f9;
+      font-size: 0.95rem; cursor: pointer; transition: 0.15s;
+    }
+    button.opt:hover:not(:disabled) { border-color: #38bdf8; background: #1e293b; }
+    button.opt:disabled { cursor: not-allowed; opacity: 0.85; }
+    button.opt.correct { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+    button.opt.wrong { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      background: #2563eb; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn:disabled { background: #475569; cursor: not-allowed; }
+    .hidden { display: none; }
+    .result-box { text-align: center; }
+    .big-score { font-size: 2.4rem; font-weight: 700; color: #38bdf8; margin: 10px 0; }
+    .stats { color: #cbd5e1; margin-bottom: 20px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Start Screen -->
+    <div id="start-screen">
+      <h1>Heckscher–Ohlin (Factor Endowment Theory) Quiz</h1>
+      <div class="rules">
+        • <b>Total Questions:</b> 20 (Tough Level)<br>
+        • <b>Scoring:</b> +1.0 for Correct | <b>−0.5 for Wrong</b><br>
+        • <b>One-Time Lock:</b> Once you select an option, you cannot change it.<br>
+        • <b>Timer:</b> 4 Minutes total.<br>
+        • <b>Strict Rule:</b> Leaving this tab/window resets the quiz back to Q1!
+      </div>
+      <div id="reset-banner" class="alert">
+        You exited the quiz screen! Progress has been reset to Question 1.
+      </div>
+      <button class="btn" id="start-btn">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hidden">
+      <div class="top-bar">
+        <span id="progress">Q 1 / 20</span>
+        <span class="score" id="live-score">Score: 0.0</span>
+        <span class="timer" id="timer">04:00</span>
+      </div>
+      <div id="quiz-alert" class="alert"></div>
+      <h2 id="question-text"></h2>
+      <div class="options" id="options-box"></div>
+      <button class="btn" id="next-btn" disabled>Next Question</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="hidden result-box">
+      <h2>Quiz Completed!</h2>
+      <div class="big-score" id="final-score">0.0 / 20</div>
+      <div class="stats" id="final-stats"></div>
+      <button class="btn" id="restart-btn">Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "In the Heckscher–Ohlin model, a country exports the good that intensively uses its:", opts: ["Abundantly available factors", "Scarce factors with higher rental rates", "Imported intermediate inputs", "Most heavily subsidized sector"], ans: 0 },
+      { q: "Factor intensity reversal undermines the strict H-O theorem primarily because:", opts: ["Relative factor prices cross across industries at different wage-rental ratios", "Tariffs automatically equalize marginal products", "Returns to scale become strictly increasing everywhere", "Transport costs drop to zero"], ans: 0 },
+      { q: "Under the Stolper–Samuelson theorem, an increase in the relative price of the labor-intensive good leads to:", opts: ["Higher real wages and lower real returns to capital", "Lower real wages and higher real returns to capital", "Equal proportional gains for both factors", "No change in domestic factor rewards"], ans: 0 },
+      { q: "According to the Rybczynski theorem, at constant goods prices, growth in one factor endowment:", opts: ["Expands the industry using that factor intensively and contracts the other", "Expands both industries proportionally", "Leaves output unchanged while shifting terms of trade", "Contracts the exportable sector unconditionally"], ans: 0 },
+      { q: "Factor Price Equalization (FPE) requires all of the following EXCEPT:", opts: ["Identical technologies across countries", "Incomplete specialization in both countries", "Identical homothetic preferences across countries", "Zero transport costs and no trade barriers"], ans: 2 },
+      { q: "Leontief’s empirical test challenged the H-O theorem for the US by finding:", opts: ["US exports were less capital-intensive than import replacements", "US imports had zero labor content", "Factor intensities never reversed in manufacturing", "Trade volumes matched gravity equations exactly"], ans: 0 },
+      { q: "In a Specific Factors (Ricardo–Viner) short-run model compared to H-O, mobile labor implies:", opts: ["Nominal wage adjusts while sector-specific returns bear asymmetric shocks", "All factors earn identical real returns immediately", "Factor prices equalize globally regardless of specialization", "Terms of trade cannot affect income distribution"], ans: 0 },
+      { q: "If Country A is capital-abundant in physical terms (K/L) but capital-scarce in value terms (PK/w), which definition applies in H-O?", opts: ["Price definition (autarky factor-price ratio)", "Physical definition only", "Nominal GDP per capita ratio", "Trade balance surplus ratio"], ans: 0 },
+      { q: "Which condition guarantees that trade reduces income inequality within the abundant-factor group under H-O?", opts: ["Strong Stolper–Samuelson linkage with no factor-intensity reversals", "Complete specialization in non-traded services", "Lump-sum transfers equal to tariff revenue", "Constant nominal exchange rates"], ans: 0 },
+      { q: "In the H-O-V framework, net factor content of trade depends on:", opts: ["Endowment minus (consumption share × world endowment)", "Domestic capital stock divided by population", "Tariff-adjusted import elasticity", "Nominal interest rate differentials"], ans: 0 },
+      { q: "A tariff on the import-competing good in a small open H-O economy unambiguously:", opts: ["Raises the real return to the scarce factor", "Raises the real return to the abundant factor", "Eliminates factor-price divergence", "Increases national welfare"], ans: 0 },
+      { q: "Immiserizing growth in a large endowment-growing economy is most closely associated with:", opts: ["Adverse terms-of-trade deterioration outweighing output gains", "Decreasing returns to scale in exportables", "Zero elasticity of substitution in production", "Currency appreciation under floating rates"], ans: 0 },
+      { q: "When non-homothetic preferences exist, the H-O physical and price definitions of factor abundance:", opts: ["Can diverge even under identical technologies", "Always coincide", "Require tariffs to converge", "Eliminate comparative advantage"], ans: 0 },
+      { q: "Which of the following is NOT a standard assumption of the 2×2×2 H-O model?", opts: ["Increasing returns to scale in the export sector", "Constant returns to scale in both sectors", "Perfect competition in goods and factor markets", "Factors mobile domestically, immobile internationally"], ans: 0 },
+      { q: "If a country experiences capital accumulation while holding commodity prices fixed, the wage-rental ratio (w/r):", opts: ["Remains unchanged under diversification (FPE cone)", "Falls sharply toward zero", "Rises monotonically with K/L", "Becomes indeterminate"], ans: 0 },
+      { q: "“Missing trade” in empirical H-O-V studies refers to:", opts: ["Actual factor content of trade being much smaller than predicted", "Zero intra-industry trade among OECD nations", "Absence of intermediate goods in customs data", "Negative tariffs on agricultural imports"], ans: 0 },
+      { q: "In the Jones magnification effect, relative commodity price changes:", opts: ["Are amplified into larger changes in real factor rewards", "Are dampened to zero in the long run", "Affect only nominal wages", "Equalize marginal productivity across sectors"], ans: 0 },
+      { q: "Differences in total factor productivity (TFP) across nations primarily explain why:", opts: ["H-O-V predictions fail unless technology differences are modeled", "Comparative advantage disappears", "Capital never flows internationally", "Tariffs always raise real wages"], ans: 0 },
+      { q: "Under international labor migration in an H-O setting, host-country capital owners typically:", opts: ["Gain if output expands in capital-intensive goods after adjustment", "Always lose regardless of specialization", "Face fixed rental rates with zero welfare change", "Experience lower real capital returns"], ans: 0 },
+      { q: "Which statement best captures the core intuition of factor-endowment trade theory?", opts: ["Trade indirectly exports abundant factors and imports scarce factors", "Trade is driven solely by differences in consumer tastes", "Absolute cost advantage determines export baskets", "Factor intensities are irrelevant once tariffs are removed"], ans: 0 }
+    ];
+
+    const TOTAL_TIME = 240; // 4 minutes in seconds
+    let current = 0, score = 0, correctCount = 0, wrongCount = 0;
+    let timeLeft = TOTAL_TIME, timerId = null, quizActive = false, locked = false;
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const progressEl = document.getElementById("progress");
+    const liveScoreEl = document.getElementById("live-score");
+    const timerEl = document.getElementById("timer");
+    const questionText = document.getElementById("question-text");
+    const optionsBox = document.getElementById("options-box");
+    const nextBtn = document.getElementById("next-btn");
+    const resetBanner = document.getElementById("reset-banner");
+    const quizAlert = document.getElementById("quiz-alert");
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function resetToStart(showExitWarning = false) {
+      clearInterval(timerId);
+      current = 0; score = 0; correctCount = 0; wrongCount = 0;
+      timeLeft = TOTAL_TIME; quizActive = false; locked = false;
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      resetBanner.style.display = showExitWarning ? "block" : "none";
+    }
+
+    function startQuiz() {
+      current = 0; score = 0; correctCount = 0; wrongCount = 0;
+      timeLeft = TOTAL_TIME; quizActive = true; locked = false;
+      resetBanner.style.display = "none";
+      quizAlert.style.display = "none";
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerEl.textContent = formatTime(timeLeft);
+      timerId = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = formatTime(timeLeft);
+        if (timeLeft <= 0) finishQuiz();
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      locked = false;
+      nextBtn.disabled = true;
+      nextBtn.textContent = current === questions.length - 1 ? "Finish Quiz" : "Next Question";
+      progressEl.textContent = `Q ${current + 1} / ${questions.length}`;
+      liveScoreEl.textContent = `Score: ${score.toFixed(1)}`;
+      questionText.textContent = `${current + 1}. ${questions[current].q}`;
+      optionsBox.innerHTML = "";
+
+      questions[current].opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.textContent = optText;
+        btn.onclick = () => selectOption(idx, btn);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectOption(idx, clickedBtn) {
+      if (locked) return;
+      locked = true;
+      const correctIdx = questions[current].ans;
+      const allBtns = optionsBox.querySelectorAll("button.opt");
+
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correctIdx) b.classList.add("correct");
+      });
+
+      if (idx === correctIdx) {
+        score += 1;
+        correctCount++;
+      } else {
+        score -= 0.5;
+        wrongCount++;
+        clickedBtn.classList.add("wrong");
+      }
+
+      liveScoreEl.textContent = `Score: ${score.toFixed(1)}`;
+      nextBtn.disabled = false;
+    }
+
+    function finishQuiz() {
+      clearInterval(timerId);
+      quizActive = false;
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      document.getElementById("final-score").textContent = `${score.toFixed(1)} / ${questions.length}`;
+      document.getElementById("final-stats").innerHTML =
+        `Correct: <b>${correctCount}</b> (+${correctCount})<br>` +
+        `Wrong: <b>${wrongCount}</b> (−${(wrongCount * 0.5).toFixed(1)})<br>` +
+        `Unanswered: <b>${questions.length - correctCount - wrongCount}</b>`;
+    }
+
+    // Strict tab/window exit detection -> Reset to Q1
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && quizActive) {
+        resetToStart(true);
+      }
+    });
+
+    nextBtn.onclick = () => {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    };
+
+    document.getElementById("start-btn").onclick = startQuiz;
+    document.getElementById("restart-btn").onclick = startQuiz;
+  </script>
+</body>
+</html>
